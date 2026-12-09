@@ -1,17 +1,22 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        if len(s) != len(t):
-            return False
-
-        count = {}
-        for i in s:
-            if i in count:
-                count[i] = count[i]+1
+        count={}
+        for char in s:
+            if char not in count:
+                count[char] = 1
             else:
-                count[i] = 1
-        for j in t:
-            if j not in count or count[j] == 0:
+                count[char] += 1
+        
+        for char in t:
+            if char in count and count[char] > 0:
+                count[char] -= 1
+            else:
                 return False
-            else:
-                count[j] -= 1
+        
+        for s in count:
+           if count[s] > 0:
+            return False
+        
         return True
+
+        
