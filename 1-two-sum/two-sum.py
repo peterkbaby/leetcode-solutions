@@ -1,9 +1,24 @@
 class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        # count={}
+        # for num in nums:
+        #     if num not in count:
+        #         count[num] = 1
+        #     else:
+        #         count[num] += 1
+            
+        # for 
+
+        # for i in range(len(nums)):
+        #     for j in range(len(nums)-1):
+        #         if nums[i] + nums[j] == target and i != j:
+        #             return [i,j]
+
         seen = {}
-        for i, num in enumerate(nums):
-            complement = target - num
-            if complement in seen:
-                return [seen[complement], i]
+        for i in range(len(nums)):
+            needed = target - nums[i]
+
+            if needed in seen:
+                return [i,seen[needed]]
             else:
-                seen[num] = i
+                seen[nums[i]] = i
