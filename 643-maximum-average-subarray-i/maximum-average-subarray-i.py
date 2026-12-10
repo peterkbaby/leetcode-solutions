@@ -3,13 +3,13 @@ class Solution:
         total = 0
 
         for i in range(k):
-            total+=nums[i]
-
-        maximum = total
+            total += nums[i]
+        
+        best = total
 
         for i in range(k, len(nums)):
-            total = total - nums[i-k]  + nums[i]
+            total = total - nums[i-k] + nums[i]
 
-            if total > maximum:
-                maximum = total
-        return maximum / k
+            best = max(best, total)
+
+        return best/k
