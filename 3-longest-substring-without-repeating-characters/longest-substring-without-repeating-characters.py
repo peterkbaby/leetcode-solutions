@@ -2,7 +2,7 @@ class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
         window = set()
         left = 0
-        best = 0
+        maximum = 0
 
         for right in range(len(s)):
             while s[right] in window:
@@ -10,5 +10,6 @@ class Solution:
                 left+=1
             
             window.add(s[right])
-            best = max(best, right-left+1)
-        return best
+            maximum = max(maximum, right-left+1)
+        
+        return maximum
